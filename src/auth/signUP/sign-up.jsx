@@ -1,7 +1,11 @@
-const SignUp = () => {
+import { SignUp } from "@clerk/react"
+
+const MySignUp = () => {
   return (
-    <div>SignUp</div>
+    <div className="flex items-center justify-center h-screen">
+      <SignUp />
+    </div>
   )
 }
 
-export default SignUp
+export default MySignUp

@@ -1,13 +1,17 @@
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 
-import SignIn from "./signIN/sign-in";
-import SignUp from "./signUP/sign-up";
+import MySignIn from "./signIN/sign-in";
+import MySignUp from "./signUP/sign-up";
 
 const AuthRoutes = () => {
+
+
   return (
     <Routes>
-      <Route path="*/sign-in" element={<SignIn />} />
-      <Route path="*/sign-up" element={<SignUp />} />
+      <Route path="/sign-in" element={<MySignIn />} />
+      <Route path="/sign-up" element={<MySignUp />} />
+
+      <Route path="/" element={<Navigate to="/auth/sign-in" replace />} />
     </Routes>
   )
 }
