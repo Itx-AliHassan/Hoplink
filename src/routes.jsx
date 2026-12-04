@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router"
 
 import AuthRoutes from "./auth/routes"
-import PagesRoutes from "./pages/routes"
+import PagesRoutes from "./App/routes"
 
 const AppRoutes = () => {
   return (

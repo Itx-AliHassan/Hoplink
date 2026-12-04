@@ -1,6 +1,8 @@
+import CreateLink from "@/components/createLink"
+
 const PagesRoutes = () => {
   return (
-    <div>PagesRoutes</div>
+    <CreateLink />
   )
 }
 
