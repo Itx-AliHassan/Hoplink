@@ -1,0 +1,17 @@
+/ /index.html 200
+/features /index.html 200
+/how-it-works /index.html 200
+/pricing /index.html 200
+/contact /index.html 200
+/privacy /index.html 200
+/terms /index.html 200
+/dashboard /index.html 200
+/links /index.html 200
+/analytics /index.html 200
+/analytics/* /index.html 200
+/settings /index.html 200
+/registering /index.html 200
+/unauthorized /index.html 200
+/auth/* /index.html 200
+/r/* /index.html 200
+/* /404.html 404

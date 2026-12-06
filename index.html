@@ -2,12 +2,37 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/hoplink logo.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href="#" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <meta name="theme-color" content="#090B0A" />
+    <meta name="description" content="Create short links, change destinations without changing the address, and track total clicks with Hoplink." />
+    <meta property="og:title" content="Hoplink — Short links. More control." />
+    <meta property="og:description" content="Create short links, update destinations when plans change, and track total clicks." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Hoplink","applicationCategory":"BusinessApplication","description":"Create short links, change destinations without changing the address, and track total clicks."}
+    </script>
+    <title>Hoplink — Short links. More control.</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main id="main-content" class="mx-auto max-w-[1320px] px-5 py-24 sm:px-8">
+        <h1 class="text-5xl font-semibold tracking-[-0.06em] text-[#F5F5F5] sm:text-7xl">
+          Short links. <span class="text-[#22C55E]">More control.</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-7 text-[#A1A1AA] sm:text-lg">
+          Create a short address you can keep sharing. Change its destination when plans change, without changing the link.
+        </p>
+        <p class="mt-4 max-w-2xl text-sm leading-6 text-[#A1A1AA]">
+          Make short links from HTTP or HTTPS destinations, manage eligible dynamic links, and review recorded click totals in your workspace. The private flag is stored, but the current backend does not restrict redirect access with it. Open the dashboard to review individual link details and available click totals.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

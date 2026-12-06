@@ -1,9 +1,10 @@
-import AppRoutes from "./routes"
+import AppRoutes from "./routes/index";
 
-const App = () => {
+export default function App() {
   return (
-    <AppRoutes />
-  )
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <AppRoutes />
+    </>
+  );
 }
-
-export default App
