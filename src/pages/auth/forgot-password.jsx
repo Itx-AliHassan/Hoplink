@@ -1,34 +1,55 @@
 import { SignIn } from "@clerk/react";
 import { Link } from "react-router";
-import { Logo } from "../../components/common";
-import usePageMetadata from "../../hooks/usePageMetadata";
-
-const appearance = {
-  variables: {
-    colorPrimary: "#22C55E",
-    colorBackground: "#111613",
-    colorInputBackground: "#0D110F",
-    colorInputText: "#F5F5F5",
-    colorText: "#F5F5F5",
-    colorTextSecondary: "#A1A1AA",
-    borderRadius: "0.75rem",
-    fontFamily: "Inter, sans-serif",
-  },
-  elements: { card: "border border-[#26332B] shadow-none", footer: "hidden" },
-};
+import LockResetRoundedIcon from "@mui/icons-material/LockResetRounded";
+import AuthLayout from "../../layouts/AuthLayout.jsx";
+import ErrorState from "../../components/common/ErrorState.jsx";
+import { useClerkConfig } from "../../context/contexts.jsx";
+import usePageMetadata from "../../hooks/usePageMetadata.jsx";
+import { clerkAppearance } from "../../lib/clerkTheme.jsx";
 
 export default function ForgotPasswordPage() {
-  usePageMetadata("Reset your password", "Use Clerk’s password recovery flow to regain access to your Hoplink workspace.");
+  usePageMetadata(
+    "Password Recovery",
+    "Recover or reset your Hoplink account password securely through Clerk."
+  );
+  const { isConfigured } = useClerkConfig();
+
   return (
-    <main className="flex min-h-screen flex-col items-center bg-[#090B0A] px-5 py-7" id="main-content">
-      <div className="w-full max-w-5xl"><Logo /></div>
-      <section className="my-auto w-full max-w-[430px] py-12">
-        <p className="section-kicker">Account recovery</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-[#F5F5F5]">Reset your password</h1>
-        <p className="mt-2 mb-7 text-sm leading-6 text-[#A1A1AA]">Use Clerk’s secure password recovery flow below. Choose “Forgot password?” on the sign-in form to receive a recovery code.</p>
-        <SignIn appearance={appearance} forceRedirectUrl="/registering" />
-        <Link className="mt-6 inline-block text-sm text-[#22C55E] underline underline-offset-4" to="/auth/sign-in">Back to sign in</Link>
-      </section>
-    </main>
+    <AuthLayout
+      kicker="Account recovery"
+      title="Reset your password"
+      subtitle="Enter your email inside the Clerk sign-in form and select Forgot password to receive a verification code."
+    >
+      <div className="mb-5 flex items-start gap-3 rounded-xl border border-[#26332B] bg-[#111613] p-4">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#22C55E]/15 text-[#22C55E]">
+          <LockResetRoundedIcon fontSize="small" />
+        </span>
+        <p className="text-xs leading-5 text-[#A1A1AA]">
+          Hoplink delegates all password verification, reset codes, and recovery sessions directly to Clerk.
+        </p>
+      </div>
+
+      {!isConfigured ? (
+        <ErrorState
+          variant="unavailable"
+          title="Clerk publishable key not configured"
+          message="Password recovery requires VITE_CLERK_PUBLISHABLE_KEY to be configured."
+        />
+      ) : (
+        <SignIn
+          appearance={clerkAppearance}
+          signUpUrl="/auth/sign-up"
+          forceRedirectUrl="/dashboard"
+          fallbackRedirectUrl="/dashboard"
+        />
+      )}
+
+      <p className="mt-4 text-center text-xs text-[#A1A1AA]">
+        Remembered your credentials?{" "}
+        <Link to="/auth/sign-in" className="hl-inline-link">
+          Return to Sign In
+        </Link>
+      </p>
+    </AuthLayout>
   );
 }

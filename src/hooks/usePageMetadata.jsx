@@ -2,11 +2,24 @@ import { useEffect } from "react";
 
 export default function usePageMetadata(title, description) {
   useEffect(() => {
-    document.title = `${title} | Hoplink`;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", description);
+    if (typeof document === "undefined") return;
+
+    const fullTitle = title ? `${title} | Hoplink` : "Hoplink: Short links. More control.";
+    document.title = fullTitle;
+
+    if (description) {
+      let metaDescription = document.querySelector('meta[name="description"]');
+      if (!metaDescription) {
+        metaDescription = document.createElement("meta");
+        metaDescription.setAttribute("name", "description");
+        document.head.appendChild(metaDescription);
+      }
+      metaDescription.setAttribute("content", description);
+    }
+
     const canonical = document.querySelector('link[rel="canonical"]');
-    const siteUrl = import.meta.env.VITE_SITE_URL || window.location.origin;
-    if (canonical) canonical.setAttribute("href", new URL(window.location.pathname, siteUrl).href);
+    if (canonical && typeof window !== "undefined") {
+      canonical.setAttribute("href", window.location.href);
+    }
   }, [title, description]);
 }

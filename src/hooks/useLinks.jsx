@@ -1,28 +1,56 @@
-import { useCallback, useEffect, useState } from "react";
-import { getLinks } from "../services/linkService";
+import { useCallback } from "react";
+import { useAppContext } from "../context/contexts.jsx";
+import { createLink, updateLink, deleteLink } from "../services/linkService.jsx";
 
 export default function useLinks() {
-  const [links, setLinks] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const {
+    links,
+    setLinks,
+    linksLoading,
+    linksError,
+    refreshLinks,
+    createModalOpen,
+    openCreateModal,
+    closeCreateModal,
+  } = useAppContext();
 
-  const reload = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const { data } = await getLinks();
-      if (!Array.isArray(data?.links)) throw new Error("The service returned an unexpected links response.");
-      setLinks(data.links);
-    } catch (requestError) {
-      setError(requestError?.response?.data?.message || requestError.message || "Could not load your links.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const createShortLink = useCallback(
+    async (payload) => {
+      const result = await createLink(payload);
+      await refreshLinks();
+      return result;
+    },
+    [refreshLinks]
+  );
 
-  useEffect(() => {
-    void Promise.resolve().then(reload);
-  }, [reload]);
+  const updateShortLink = useCallback(
+    async (shortCode, payload) => {
+      const result = await updateLink(shortCode, payload);
+      await refreshLinks();
+      return result;
+    },
+    [refreshLinks]
+  );
 
-  return { links, setLinks, loading, error, reload };
+  const removeShortLink = useCallback(
+    async (shortCode) => {
+      const result = await deleteLink(shortCode);
+      setLinks((prev) => prev.filter((item) => item.shortCode !== shortCode));
+      return result;
+    },
+    [setLinks]
+  );
+
+  return {
+    links,
+    linksLoading,
+    linksError,
+    refreshLinks,
+    createShortLink,
+    updateShortLink,
+    removeShortLink,
+    createModalOpen,
+    openCreateModal,
+    closeCreateModal,
+  };
 }

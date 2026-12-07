@@ -1,1 +1,0 @@
-export { LinkFormModal as default } from "./links";
