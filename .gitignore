@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 node_modules
+DESIGN.md
+linkedin post.md
+skill.md
+.env
