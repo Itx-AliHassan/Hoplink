@@ -1,5 +1,4 @@
 import { Outlet } from "react-router"
-import AppFooter from "../other/footer"
 import Sidebar from "../other/sidebar"
 import AppHeader from "../other/header"
 import AppAvatar from "../other/avatar"
@@ -30,10 +29,6 @@ const DashBoardLayOut = () => {
                 <main>
                     <Outlet />
                 </main>
-
-                <footer>
-                    <AppFooter />
-                </footer>
             </div>
 
         </div>

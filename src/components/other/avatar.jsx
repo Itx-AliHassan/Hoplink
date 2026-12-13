@@ -2,7 +2,7 @@ import { Show, SignInButton, UserButton, useUser } from "@clerk/react"
 
 const AppAvatar = () => {
 
-    const { user, isSignedIn, isLoaded } = useUser()
+    const { user, isSignedIn } = useUser()
     let userName
 
     if (isSignedIn) {
