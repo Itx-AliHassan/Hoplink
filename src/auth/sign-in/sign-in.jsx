@@ -2,7 +2,9 @@ import { SignIn } from "@clerk/react";
 
 const AppSignIn = () => {
     return (
-        <SignIn />
+        <div className="w-screen h-screen justify-center flex items-center">
+            <SignIn />
+        </div>
     )
 }
 

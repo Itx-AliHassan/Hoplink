@@ -15,22 +15,15 @@ const Sidebar = () => {
     setValue(newValue)
   }
   return (
-    <Box
-      className="mt-5"
-    >
+    <Box>
       <Tabs
-
         orientation="vertical"
         variant="scrollable"
         value={value}
         onChange={handleChange}
         aria-label="Vertical tabs example"
       >
-        <Tab sx={{
-          "& .MuiTabs-indicator": {
-            border: "none"
-          }
-        }} label="DashBoard" value="dashboard" />
+        <Tab label="DashBoard" value="dashboard" />
         <Tab label="My Links" value="myLinks" />
         <Tab label="Analytics" value="analytics" />
         <Tab label="Setting" value="setting" />
