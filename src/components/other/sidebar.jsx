@@ -1,13 +1,8 @@
-import Tab from "@mui/material/Tab"
-import Tabs from "@mui/material/Tabs"
-import { Box } from "@mui/material"
+import { Box, Tab, Tabs } from "@mui/material"
 import { useState } from "react"
+import { Link } from "react-router"
 
 const Sidebar = () => {
-
-  const style = {
-    color: ""
-  }
 
   const [value, setValue] = useState("dashboard")
 
@@ -22,10 +17,10 @@ const Sidebar = () => {
         onChange={handleChange}
         aria-label="Vertical tabs example"
       >
-        <Tab label="DashBoard" value="dashboard" />
-        <Tab label="My Links" value="myLinks" />
-        <Tab label="Analytics" value="analytics" />
-        <Tab label="Setting" value="setting" />
+        <Tab label="DashBoard" value="dashboard" LinkComponent={Link} to="/dashboard" />
+        <Tab label="My Links" value="myLinks" LinkComponent={Link} to="/dashboard/links" />
+        <Tab label="Analytics" value="analytics" LinkComponent={Link} to="/dashboard/analytics" />
+        <Tab label="Setting" value="setting" LinkComponent={Link} to="/dashboard/setting" />
       </Tabs>
     </Box>
   )

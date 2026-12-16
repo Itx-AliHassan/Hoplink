@@ -4,13 +4,13 @@ import { GitHubIcon, InstagramIcon, LinkedinIcon, ThreadIcon, XIcon } from "./ic
 const AppFooter = () => {
   return (
     <>
-      <div className="w-screen px-10 py-3 bg-my-elevated text-my-primary2 flex items-center justify-between">
+      <div className="w-screen px-10 py-3 bg-my-background text-my-primary2 flex items-center justify-between">
 
         <div className="w-1/6 flex flex-col gap-4">
-          <a href="https://hoplink.netlify.com" className="flex justify-center items-center text-3xl font-bold gap-2">
-            <img src="/src/assets/hoplink-logo.png" alt="Logo" className="h-15" /> HopLink
+          <a href="https://hoplink.netlify.app" className="flex justify-center items-center text-3xl text-my-primary1 font-bold gap-2">
+            <img src="/src/assets/HopLink-logo.png" alt="Logo" className="h-15" /> HopLink
           </a>
-          <p className="text-lg text-my-secondary">Short links. More control. Create, manage, and track your links with ease. Everything you need in one place.</p>
+          <p className="text-lg text-my-silver-dark">Short links. More control. Create, manage, and track your links with ease. Everything you need in one place.</p>
         </div>
 
         <div className="flex flex-col items-center gap-5">

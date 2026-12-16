@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 @import "tailwindcss";
@@ -13,28 +14,97 @@
   /* Backgrounds */
   --color-my-background: #090B0A;
   --color-my-background-secondary: #0D110F;
+  --color-my-background-paper: #131815;
+  --color-my-background-elevated: #1A211C;
+  --color-my-background-input: #0D110F;
 
   /* Surfaces */
-  --color-my-surface: #111613;
-  --color-my-elevated: #171D19;
+  --color-my-surface: #131815;
+  --color-my-elevated: #1A211C;
 
-  /* Brand */
-  --color-my-primary1: #22C55E;
-  --color-my-primary-hover: #16A34A;
+  /* Brand - Amber */
+  --color-my-primary1: #D6A64B;
+  --color-my-primary-light: #E5BC69;
+  --color-my-primary-hover: #C18F35;
+  --color-my-primary-dark: #A87527;
+  --color-my-primary-contrast: #17130B;
+
+  /* Amber Shades */
+  --color-my-amber-50: #FFF8E8;
+  --color-my-amber-100: #F9E9C5;
+  --color-my-amber-200: #F0D28D;
+  --color-my-amber-300: #E5BC69;
+  --color-my-amber-400: #D6A64B;
+  --color-my-amber-500: #C18F35;
+  --color-my-amber-600: #A87527;
+  --color-my-amber-700: #80551D;
+  --color-my-amber-800: #5C3D18;
+
+  /* Secondary - Silver */
+  --color-my-secondary: #B8C0BA;
+  --color-my-silver: #C7CDD0;
+  --color-my-silver-light: #E5E7EB;
+  --color-my-silver-dark: #929BA0;
 
   /* Text */
   --color-my-primary2: #F5F5F5;
-  --color-my-secondary: #A1A1AA;
-  --color-my-muted: #717A74;
+  --color-my-text-primary: #F5F5F5;
+  --color-my-text-secondary: #B8C0BA;
+  --color-my-muted: #7F8982;
 
   /* Borders */
-  --color-my-border: #26332B;
+  --color-my-border: #29332D;
+  --color-my-border-hover: #3A4940;
+  --color-my-border-active: #6C572F;
 
-  /* Status colors */
+  /* Status Colors */
   --color-my-success: #22C55E;
-  --color-my-warning: #F59E0B;
+  --color-my-success-light: #86EFAC;
+  --color-my-success-dark: #15803D;
+
+  --color-my-warning: #EAB308;
+  --color-my-warning-light: #FDE68A;
+  --color-my-warning-dark: #A16207;
+
   --color-my-danger: #EF4444;
+  --color-my-danger-light: #FCA5A5;
+  --color-my-danger-dark: #B91C1C;
+
   --color-my-info: #3B82F6;
+  --color-my-info-light: #93C5FD;
+  --color-my-info-dark: #1D4ED8;
+
+  /* Action Colors */
+  --color-my-action-active: #E5E7EB;
+  --color-my-action-hover: rgba(229, 188, 105, 0.07);
+  --color-my-action-selected: rgba(214, 166, 75, 0.12);
+  --color-my-action-disabled: rgba(245, 245, 245, 0.30);
+  --color-my-action-disabled-bg: rgba(245, 245, 245, 0.06);
+  --color-my-action-focus: rgba(214, 166, 75, 0.18);
+
+  /* Chart Colors */
+  --color-my-chart-primary: #D6A64B;
+  --color-my-chart-secondary: #C7CDD0;
+  --color-my-chart-tertiary: #829B8A;
+  --color-my-chart-muted: #46534B;
+  --color-my-chart-grid: #29332D;
+
+  /* Highlights */
+  --color-my-highlight-subtle: rgba(214, 166, 75, 0.08);
+  --color-my-highlight: rgba(214, 166, 75, 0.12);
+  --color-my-highlight-strong: rgba(214, 166, 75, 0.18);
+
+  /* Component Radius */
+  --radius-my-default: 10px;
+  --radius-my-button: 9px;
+  --radius-my-input: 9px;
+  --radius-my-card: 12px;
+  --radius-my-dialog: 14px;
+  --radius-my-chip: 7px;
+
+  /* Shadows */
+  --shadow-my-elevation-1: none;
+  --shadow-my-elevation-2: 0 8px 24px rgba(0, 0, 0, 0.20);
 }
 
 /* ========================================
@@ -47,7 +117,7 @@
   }
 
   html {
-    font-family: var(--font-sans);
+    font-family: var(--font-my-sans);
     scroll-behavior: smooth;
   }
 
@@ -55,9 +125,9 @@
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    background-color: var(--color-background);
-    color: var(--color-text-primary);
-    font-family: var(--font-sans);
+    background-color: var(--color-my-background);
+    color: var(--color-my-primary2);
+    font-family: var(--font-my-sans);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -73,12 +143,12 @@
   }
 
   ::selection {
-    background-color: var(--color-primary);
+    background-color: var(--color-my-primary1);
     color: #090B0A;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #26332B #090B0A;
+    scrollbar-color: #29332D #090B0A;
   }
 }
