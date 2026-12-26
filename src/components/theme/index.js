@@ -202,17 +202,24 @@ const theme = createTheme({
                     padding: "9px 16px",
                     fontWeight: 600,
                     boxShadow: "none",
+                    transition: "background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease",
                 },
 
                 containedPrimary: {
-                    backgroundColor: "rgba(214, 166, 75, 0.16)",
-                    color: colors.amber[300],
-                    border: "1px solid rgba(214, 166, 75, 0.24)",
+                    background: `linear-gradient(180deg, ${colors.amber[300]} 0%, ${colors.amber[400]} 100%)`,
+                    color: "#17130B",
+                    border: `1px solid ${colors.amber[300]}`,
 
                     "&:hover": {
-                        backgroundColor: "rgba(214, 166, 75, 0.23)",
-                        borderColor: colors.amber[400],
-                        boxShadow: "none",
+                        background: `linear-gradient(180deg, ${colors.amber[200]} 0%, ${colors.amber[300]} 100%)`,
+                        borderColor: colors.amber[200],
+                        boxShadow: "0 4px 16px rgba(214, 166, 75, 0.22)",
+                    },
+
+                    "&.Mui-disabled": {
+                        background: "rgba(214, 166, 75, 0.20)",
+                        color: "rgba(23, 19, 11, 0.65)",
+                        borderColor: "transparent",
                     },
                 },
 
@@ -473,6 +480,69 @@ const theme = createTheme({
                 bar: {
                     backgroundColor: colors.amber[400],
                     borderRadius: 10,
+                },
+            },
+        },
+
+        // Menu
+        MuiMenu: {
+            styleOverrides: {
+                paper: {
+                    backgroundColor: colors.background.elevated,
+                    border: `1px solid ${colors.border.default}`,
+                    borderRadius: 10,
+                    backgroundImage: "none",
+                    boxShadow: "0 12px 32px rgba(0, 0, 0, 0.42)",
+                },
+            },
+        },
+
+        // Skeleton
+        MuiSkeleton: {
+            styleOverrides: {
+                root: {
+                    backgroundColor: "rgba(184, 192, 186, 0.08)",
+                },
+            },
+        },
+
+        // Divider
+        MuiDivider: {
+            styleOverrides: {
+                root: {
+                    borderColor: colors.border.default,
+                },
+            },
+        },
+
+        // Tabs
+        MuiTabs: {
+            styleOverrides: {
+                indicator: {
+                    backgroundColor: colors.amber[400],
+                },
+            },
+        },
+
+        MuiTab: {
+            styleOverrides: {
+                root: {
+                    textTransform: "none",
+                    fontWeight: 600,
+                    color: colors.text.secondary,
+                    "&.Mui-selected": {
+                        color: colors.amber[300],
+                    },
+                },
+            },
+        },
+
+        // Alert
+        MuiAlert: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 10,
+                    border: `1px solid ${colors.border.default}`,
                 },
             },
         },

@@ -3,27 +3,83 @@
 @import "tailwindcss";
 
 /* ========================================
+   UNIFIED HOPLINK DESIGN TOKENS
+   Synced with src/components/theme/index.js
+======================================== */
+
+@theme {
+  --font-sans: "Inter", "Roboto", "Arial", sans-serif;
+
+  /* Brand Amber */
+  --color-amber-50: #fff8e8;
+  --color-amber-100: #f9e9c5;
+  --color-amber-200: #f0d28d;
+  --color-amber-300: #e5bc69;
+  --color-amber-400: #d6a64b;
+  --color-amber-500: #c18f35;
+  --color-amber-600: #a87527;
+  --color-amber-700: #80551d;
+  --color-amber-800: #5c3d18;
+
+  /* Silver */
+  --color-silver-light: #e5e7eb;
+  --color-silver-main: #c7cdd0;
+  --color-silver-dark: #929ba0;
+
+  /* Surfaces (Cool Graphite-Green) */
+  --color-bg-default: #090b0a;
+  --color-bg-sidebar: #0d110f;
+  --color-bg-paper: #131815;
+  --color-bg-elevated: #1a211c;
+  --color-bg-input: #0d110f;
+
+  /* Borders */
+  --color-border-default: #29332d;
+  --color-border-hover: #3a4940;
+  --color-border-active: #6c572f;
+
+  /* Typography */
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #b8c0ba;
+  --color-text-muted: #7f8982;
+
+  /* Semantic */
+  --color-success-main: #22c55e;
+  --color-success-light: #86efac;
+  --color-warning-main: #eab308;
+  --color-warning-light: #fde68a;
+  --color-error-main: #ef4444;
+  --color-error-light: #fca5a5;
+  --color-info-main: #3b82f6;
+  --color-info-light: #93c5fd;
+}
+
+/* ========================================
    GLOBAL BASE STYLES
 ======================================== */
 
 @layer base {
   * {
     box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-default) var(--color-bg-default);
   }
 
   html {
-    font-family: var(--font-my-sans);
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    background-color: var(--color-my-background);
-    color: var(--color-my-primary2);
-    font-family: var(--font-my-sans);
+    background-color: var(--color-bg-default);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   button,
@@ -37,13 +93,62 @@
     cursor: pointer;
   }
 
-  ::selection {
-    background-color: var(--color-my-primary1);
-    color: #090B0A;
+  button:disabled {
+    cursor: not-allowed;
   }
 
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #29332D #090B0A;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background-color: var(--color-amber-400);
+    color: #090b0a;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber-400);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .hl-amber-glow {
+    background: radial-gradient(
+      600px circle at 50% 0%,
+      rgba(214, 166, 75, 0.12),
+      transparent 65%
+    );
+  }
+
+  .hl-surface-card {
+    background-color: var(--color-bg-paper);
+    border: 1px solid var(--color-border-default);
+    border-radius: 0.75rem;
+  }
+
+  .hl-surface-elevated {
+    background-color: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-default);
+    border-radius: 0.75rem;
+  }
+
+  .hl-text-gradient {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e5bc69 55%, #c18f35 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

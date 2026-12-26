@@ -1,74 +1,61 @@
 import api from "@/components/api/api";
 
-/**
- * This function does not required any data
- * It will return data in the form of obj 
- */
+function createAuthHeaders(token) {
+  if (!token || typeof token !== "string") {
+    throw new Error("Authentication required. Please sign in again.");
+  }
+  return {
+    Authorization: `Bearer ${token}`,
+  };
+}
 
+/**
+ * Registers/synchronizes the authenticated Clerk user with the backend database.
+ */
 async function registerUser({ token }) {
-    try {
-        const res = await api.post('user/register-user', {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        })
-        console.log(res)
-        return res
-    } catch (error) {
-        console.log('error', error)
-        return error.message
+  const res = await api.post(
+    "/user/register-user",
+    {},
+    {
+      headers: createAuthHeaders(token),
     }
-}
-
-async function getUserProfile({ token }) {
-    try {
-        const res = await api.get('user/user-profile', {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        })
-        console.log(res)
-        return res
-    } catch (error) {
-        console.log('error', error)
-        return error.message
-    }
+  );
+  return res;
 }
 
 /**
- * This function required 3 thing and return an res as obj
- * @param {string} firstName 
- * @param {string} lastName 
- * @param {string} email 
+ * Fetches the authenticated user's profile from the backend database.
  */
+async function getUserProfile({ token }) {
+  const res = await api.get("/user/user-profile", {
+    headers: createAuthHeaders(token),
+  });
+  return res;
+}
 
+/**
+ * Updates the authenticated user's profile details.
+ * @param {{ firstName: string, lastName: string, email: string, token: string }} params
+ */
 async function updateUser({ firstName, lastName, email, token }) {
-    try {
-        const res = await api.put('/user/update-user', { firstName, lastName, email }, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        })
-        console.log(res);
-        return res
-    } catch (error) {
-        console.log(error)
-        return error.message
+  const res = await api.put(
+    "/user/update-user",
+    { firstName, lastName, email },
+    {
+      headers: createAuthHeaders(token),
     }
+  );
+  return res;
 }
 
+/**
+ * Deletes the authenticated user's backend account.
+ */
 async function deleteUser({ token }) {
-    try {
-        const res = await api.delete('/user/delete-user', {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        })
-        console.log(res)
-        return res
-    } catch (error) {
-        return error.message
-    }
+  const res = await api.delete("/user/delete-user", {
+    headers: createAuthHeaders(token),
+  });
+  return res;
 }
 
-export { deleteUser, getUserProfile, registerUser, updateUser, }
+export { deleteUser, getUserProfile, registerUser, updateUser };

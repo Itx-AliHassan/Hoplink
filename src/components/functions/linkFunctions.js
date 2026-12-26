@@ -1,113 +1,104 @@
 import api from "@/components/api/api";
-import { createLinkSchema, redirectUserSchema } from "@/lib/schema";
+import { createLinkSchema, redirectUserSchema, updateLinkSchema } from "@/lib/schema";
+import { getFirstZodError } from "@/lib/formatters";
 
-async function createLink({ url, isDynamic, isPrivate, token }) {
-    const linkData = { url, isDynamic, isPrivate, token }
-    const result = createLinkSchema.safeParse(linkData)
-    console.log(linkData)
-
-    if (result.error) {
-        console.log(result.error)
-        return result.error
-    }
-
-    const res = await api.post(
-        "/link/create-link",
-        linkData,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        }
-    )
-    console.log(res);
-
-    return res
+function createAuthHeaders(token) {
+  if (!token || typeof token !== "string") {
+    throw new Error("Authentication required. Please sign in again.");
+  }
+  return {
+    Authorization: `Bearer ${token}`,
+  };
 }
 
-async function redirectUser({ shortCode, token }) {
-    const result = redirectUserSchema.safeParse({ shortCode })
+function throwValidationError(zodError) {
+  const error = new Error(getFirstZodError(zodError));
+  error.name = "ValidationError";
+  error.issues = zodError.issues;
+  throw error;
+}
 
-    if (result.error) {
-        console.log(result.error)
-        return result.error
-    }
+async function createLink({ url, isDynamic, isPrivate, token }) {
+  const payload = { url, isDynamic, isPrivate };
+  const result = createLinkSchema.safeParse(payload);
+  if (!result.success) {
+    throwValidationError(result.error);
+  }
 
-    const res = await api.get(`link/redirect/${shortCode}`,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        })
+  const res = await api.post("/link/create-link", result.data, {
+    headers: createAuthHeaders(token),
+  });
+  return res;
+}
 
-    return res
+async function redirectUser({ shortCode }) {
+  const normalizedCode = typeof shortCode === "string" ? shortCode : String(shortCode ?? "");
+  const result = redirectUserSchema.safeParse({ shortCode: normalizedCode });
+  if (!result.success) {
+    throwValidationError(result.error);
+  }
+
+  const res = await api.get(`/link/redirect/${encodeURIComponent(result.data.shortCode)}`);
+  return res;
 }
 
 async function getUserLinks({ token }) {
-    const res = await api.get("/link/my-links",
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        })
-    return res
+  const res = await api.get("/link/my-links", {
+    headers: createAuthHeaders(token),
+  });
+  return res;
 }
 
 async function deleteLink({ shortCode, token }) {
-    const result = redirectUserSchema.safeParse({ shortCode })
+  const normalizedCode = typeof shortCode === "string" ? shortCode : String(shortCode ?? "");
+  const result = redirectUserSchema.safeParse({ shortCode: normalizedCode });
+  if (!result.success) {
+    throwValidationError(result.error);
+  }
 
-    if (result.error) {
-        console.log(result.error)
-        return result.error
-    }
-
-    const res = api.delete(`link/delete-link/${shortCode}`,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        })
-
-    return res
+  const res = await api.delete(`/link/delete-link/${encodeURIComponent(result.data.shortCode)}`, {
+    headers: createAuthHeaders(token),
+  });
+  return res;
 }
 
 async function updateLink({ shortCode, url, isDynamic, isPrivate, token }) {
-    const linkData = { url, isDynamic, isPrivate }
-    const result = createLinkSchema.safeParse(linkData)
+  const normalizedCode = typeof shortCode === "string" ? shortCode : String(shortCode ?? "");
+  const result = updateLinkSchema.safeParse({
+    shortCode: normalizedCode,
+    url,
+    isDynamic,
+    isPrivate,
+  });
+  if (!result.success) {
+    throwValidationError(result.error);
+  }
 
-    if (result.error) {
-        console.log(result.error)
-        return result.error
+  const res = await api.put(
+    `/link/update-link/${encodeURIComponent(result.data.shortCode)}`,
+    {
+      url: result.data.url,
+      isDynamic: result.data.isDynamic,
+      isPrivate: result.data.isPrivate,
+    },
+    {
+      headers: createAuthHeaders(token),
     }
-
-    const res = await api.post(`/link/delete-link/${shortCode}`, linkData,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        }
-    )
-    console.log(res);
-
-    return res
+  );
+  return res;
 }
 
 async function getLinkInfo({ shortCode, token }) {
-    const result = redirectUserSchema.safeParse({ shortCode })
+  const normalizedCode = typeof shortCode === "string" ? shortCode : String(shortCode ?? "");
+  const result = redirectUserSchema.safeParse({ shortCode: normalizedCode });
+  if (!result.success) {
+    throwValidationError(result.error);
+  }
 
-    if (result.error) {
-        console.log(result.error)
-        return result.error
-    }
-
-    const res = await api.get(`link/link/${shortCode}`,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        })
-
-    return res
+  const res = await api.get(`/link/link/${encodeURIComponent(result.data.shortCode)}`, {
+    headers: createAuthHeaders(token),
+  });
+  return res;
 }
 
-export { createLink, redirectUser, deleteLink, getUserLinks, updateLink, getLinkInfo }
+export { createLink, redirectUser, deleteLink, getUserLinks, updateLink, getLinkInfo };
