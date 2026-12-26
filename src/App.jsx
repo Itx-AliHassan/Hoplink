@@ -6,6 +6,9 @@ import AppLayout from "@/components/layout/AppLayout";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import GuestOnlyRoute from "@/components/auth/GuestOnlyRoute";
 import PageHeader from "@/components/common/PageHeader";
+import SignInPage from "@/pages/auth/SignInPage";
+import SignUpPage from "@/pages/auth/SignUpPage";
+import SSOCallbackPage from "@/pages/auth/SSOCallbackPage";
 import { colors } from "@/components/theme";
 
 function PhasePlaceholder({ title, phase }) {
@@ -63,16 +66,13 @@ export default function App() {
         {/* Guest-Only Auth Routes */}
         <Route element={<GuestOnlyRoute />}>
           <Route element={<AuthLayout />}>
-            <Route path="/sign-in" element={<PhasePlaceholder title="Sign in" phase="Phase 2" />} />
-            <Route path="/sign-up" element={<PhasePlaceholder title="Create account" phase="Phase 2" />} />
+            <Route path="/sign-in" element={<SignInPage />} />
+            <Route path="/sign-up" element={<SignUpPage />} />
           </Route>
         </Route>
 
         {/* Clerk OAuth Callback */}
-        <Route
-          path="/sso-callback"
-          element={<PhasePlaceholder title="Completing sign-in…" phase="Phase 2" />}
-        />
+        <Route path="/sso-callback" element={<SSOCallbackPage />} />
 
         {/* Protected Dashboard Routes */}
         <Route element={<ProtectedRoute />}>
