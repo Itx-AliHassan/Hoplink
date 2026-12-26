@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router";
 import { Toaster } from "react-hot-toast";
 import PublicLayout from "@/components/layout/PublicLayout";
@@ -5,24 +6,23 @@ import AuthLayout from "@/components/layout/AuthLayout";
 import AppLayout from "@/components/layout/AppLayout";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import GuestOnlyRoute from "@/components/auth/GuestOnlyRoute";
-import PageHeader from "@/components/common/PageHeader";
-import SignInPage from "@/pages/auth/SignInPage";
-import SignUpPage from "@/pages/auth/SignUpPage";
-import SSOCallbackPage from "@/pages/auth/SSOCallbackPage";
+import LoadingScreen from "@/components/common/LoadingScreen";
 import HomePage from "@/pages/public/HomePage";
-import AboutPage from "@/pages/public/AboutPage";
-import ContactPage from "@/pages/public/ContactPage";
-import RedirectPage from "@/pages/public/RedirectPage";
-import NotFoundPage from "@/pages/public/NotFoundPage";
 import { colors } from "@/components/theme";
 
-function PhasePlaceholder({ title, phase }) {
-  return (
-    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-      <PageHeader title={title} subtitle={`Scheduled for ${phase}. Foundation shell is active.`} />
-    </section>
-  );
-}
+const AboutPage = lazy(() => import("@/pages/public/AboutPage"));
+const ContactPage = lazy(() => import("@/pages/public/ContactPage"));
+const RedirectPage = lazy(() => import("@/pages/public/RedirectPage"));
+const NotFoundPage = lazy(() => import("@/pages/public/NotFoundPage"));
+
+const SignInPage = lazy(() => import("@/pages/auth/SignInPage"));
+const SignUpPage = lazy(() => import("@/pages/auth/SignUpPage"));
+const SSOCallbackPage = lazy(() => import("@/pages/auth/SSOCallbackPage"));
+
+const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage"));
+const LinksPage = lazy(() => import("@/pages/dashboard/LinksPage"));
+const AnalyticsPage = lazy(() => import("@/pages/dashboard/AnalyticsPage"));
+const SettingsPage = lazy(() => import("@/pages/dashboard/SettingsPage"));
 
 export default function App() {
   return (
@@ -53,39 +53,41 @@ export default function App() {
         }}
       />
 
-      <Routes>
-        {/* Public Routes */}
-        <Route element={<PublicLayout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-
-        {/* Public Short-Link Redirect */}
-        <Route path="/r/:shortCode" element={<RedirectPage />} />
-
-        {/* Guest-Only Auth Routes */}
-        <Route element={<GuestOnlyRoute />}>
-          <Route element={<AuthLayout />}>
-            <Route path="/sign-in" element={<SignInPage />} />
-            <Route path="/sign-up" element={<SignUpPage />} />
+      <Suspense fallback={<LoadingScreen label="Loading page…" />}>
+        <Routes>
+          {/* Public Routes */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
-        </Route>
 
-        {/* Clerk OAuth Callback */}
-        <Route path="/sso-callback" element={<SSOCallbackPage />} />
+          {/* Public Short-Link Redirect */}
+          <Route path="/r/:shortCode" element={<RedirectPage />} />
 
-        {/* Protected Dashboard Routes */}
-        <Route element={<ProtectedRoute />}>
-          <Route element={<AppLayout />}>
-            <Route path="/dashboard" element={<PhasePlaceholder title="Dashboard" phase="Phase 4" />} />
-            <Route path="/links" element={<PhasePlaceholder title="My Links" phase="Phase 5" />} />
-            <Route path="/analytics" element={<PhasePlaceholder title="Analytics" phase="Phase 6" />} />
-            <Route path="/settings" element={<PhasePlaceholder title="Settings" phase="Phase 6" />} />
+          {/* Guest-Only Auth Routes */}
+          <Route element={<GuestOnlyRoute />}>
+            <Route element={<AuthLayout />}>
+              <Route path="/sign-in" element={<SignInPage />} />
+              <Route path="/sign-up" element={<SignUpPage />} />
+            </Route>
           </Route>
-        </Route>
-      </Routes>
+
+          {/* Clerk OAuth Callback */}
+          <Route path="/sso-callback" element={<SSOCallbackPage />} />
+
+          {/* Protected Dashboard Routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/links" element={<LinksPage />} />
+              <Route path="/analytics" element={<AnalyticsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+            </Route>
+          </Route>
+        </Routes>
+      </Suspense>
     </>
   );
 }
