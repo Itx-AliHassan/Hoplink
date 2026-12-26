@@ -9,6 +9,11 @@ import PageHeader from "@/components/common/PageHeader";
 import SignInPage from "@/pages/auth/SignInPage";
 import SignUpPage from "@/pages/auth/SignUpPage";
 import SSOCallbackPage from "@/pages/auth/SSOCallbackPage";
+import HomePage from "@/pages/public/HomePage";
+import AboutPage from "@/pages/public/AboutPage";
+import ContactPage from "@/pages/public/ContactPage";
+import RedirectPage from "@/pages/public/RedirectPage";
+import NotFoundPage from "@/pages/public/NotFoundPage";
 import { colors } from "@/components/theme";
 
 function PhasePlaceholder({ title, phase }) {
@@ -51,17 +56,14 @@ export default function App() {
       <Routes>
         {/* Public Routes */}
         <Route element={<PublicLayout />}>
-          <Route path="/" element={<PhasePlaceholder title="HopLink Home" phase="Phase 3" />} />
-          <Route path="/about" element={<PhasePlaceholder title="About HopLink" phase="Phase 3" />} />
-          <Route path="/contact" element={<PhasePlaceholder title="Contact Developer" phase="Phase 3" />} />
-          <Route path="*" element={<PhasePlaceholder title="404 — Page Not Found" phase="Phase 3" />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         {/* Public Short-Link Redirect */}
-        <Route
-          path="/r/:shortCode"
-          element={<PhasePlaceholder title="Redirecting…" phase="Phase 3" />}
-        />
+        <Route path="/r/:shortCode" element={<RedirectPage />} />
 
         {/* Guest-Only Auth Routes */}
         <Route element={<GuestOnlyRoute />}>
