@@ -1,7 +1,13 @@
 import z from "zod";
 
-const linkSchema = z.object({
-
+const createLinkSchema = z.object({
+    url: z.httpUrl(),
+    isDynamic: z.boolean(),
+    isPrivate: z.boolean()
 })
 
-export { linkSchema }
+const redirectUserSchema = z.object({
+    shortCode: z.number()
+})
+
+export { createLinkSchema, redirectUserSchema }
