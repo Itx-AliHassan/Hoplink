@@ -29,8 +29,11 @@ async function createLink({ url, isDynamic, isPrivate, token }) {
   const res = await api.post("/link/create-link", result.data, {
     headers: createAuthHeaders(token),
   });
+
   return res;
 }
+
+// Fix the redirect User Function
 
 async function redirectUser({ shortCode }) {
   const normalizedCode = typeof shortCode === "string" ? shortCode : String(shortCode ?? "");
