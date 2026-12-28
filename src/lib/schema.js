@@ -1,19 +1,9 @@
 import { z } from "zod";
 
-export const emailSchema = z
+const urlField = z
   .string()
   .trim()
-  .min(1, "Email address is required")
-  .email("Enter a valid email address");
-
-export const passwordSchema = z
-  .string()
-  .min(8, "Password must be at least 8 characters");
-
-export const httpUrlSchema = z
-  .string()
-  .trim()
-  .min(1, "Destination URL is required")
+  .min(1, "Destination URL is required.")
   .refine(
     (value) => {
       try {
@@ -23,43 +13,59 @@ export const httpUrlSchema = z
         return false;
       }
     },
-    { message: "Enter a valid HTTP or HTTPS URL (for example https://example.com)" }
+    { message: "Enter a valid http:// or https:// URL." }
   );
 
-export const createLinkSchema = z.object({
-  url: httpUrlSchema,
-  isDynamic: z.boolean().default(false),
-  isPrivate: z.boolean().default(false),
+const shortCodeField = z
+  .string()
+  .trim()
+  .min(1, "Short code is required.");
+
+const createLinkSchema = z.object({
+  url: urlField,
+  isDynamic: z.boolean(),
+  isPrivate: z.boolean(),
 });
 
-export const updateLinkSchema = z
-  .object({
-    url: httpUrlSchema.optional(),
-    isDynamic: z.boolean().optional(),
-    isPrivate: z.boolean().optional(),
-  })
-  .refine((value) => Object.keys(value).length > 0, {
-    message: "Change at least one field before saving",
-  });
-
-export const profileUpdateSchema = z
-  .object({
-    firstName: z.string().trim().min(1, "First name cannot be empty").max(80, "First name is too long").optional(),
-    lastName: z.string().trim().min(1, "Last name cannot be empty").max(80, "Last name is too long").optional(),
-    email: emailSchema.optional(),
-  })
-  .refine((value) => Object.keys(value).length > 0, {
-    message: "Update at least one profile field",
-  });
-
-export const signInSchema = z.object({
-  email: emailSchema,
-  password: passwordSchema,
+const updateLinkSchema = z.object({
+  shortCode: shortCodeField,
+  url: urlField,
+  isDynamic: z.boolean(),
+  isPrivate: z.boolean(),
 });
 
-export const signUpSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required"),
-  lastName: z.string().trim().min(1, "Last name is required"),
-  email: emailSchema,
-  password: passwordSchema,
+const redirectUserSchema = z.object({
+  shortCode: shortCodeField,
 });
+
+const updateProfileSchema = z.object({
+  firstName: z.string().trim().min(1, "First name is required.").max(80, "First name is too long."),
+  lastName: z.string().trim().max(80, "Last name is too long.").optional().default(""),
+  email: z.string().trim().email("Enter a valid email address."),
+});
+
+const signInSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address."),
+  password: z.string().min(1, "Password is required."),
+});
+
+const signUpSchema = z.object({
+  firstName: z.string().trim().min(1, "First name is required.").max(80, "First name is too long."),
+  lastName: z.string().trim().max(80, "Last name is too long.").optional().default(""),
+  email: z.string().trim().email("Enter a valid email address."),
+  password: z.string().min(8, "Password must be at least 8 characters."),
+});
+
+const verifyCodeSchema = z.object({
+  code: z.string().trim().min(6, "Enter the 6-digit verification code."),
+});
+
+export {
+  createLinkSchema,
+  updateLinkSchema,
+  redirectUserSchema,
+  updateProfileSchema,
+  signInSchema,
+  signUpSchema,
+  verifyCodeSchema,
+};

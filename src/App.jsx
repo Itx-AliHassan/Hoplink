@@ -1,106 +1,93 @@
-import { Component } from "react";
-import { BrowserRouter } from "react-router";
-import { ClerkProvider } from "@clerk/react";
+import { lazy, Suspense } from "react";
+import { Route, Routes } from "react-router";
 import { Toaster } from "react-hot-toast";
-import RootRoutes from "./routes/index.jsx";
-import ServerErrorPage from "./pages/errors/serverError.jsx";
-import { AppProvider, FallbackAppProvider } from "./context/AppContext.jsx";
-import { ClerkConfigContext } from "./context/contexts.jsx";
+import PublicLayout from "@/components/layout/PublicLayout";
+import AuthLayout from "@/components/layout/AuthLayout";
+import AppLayout from "@/components/layout/AppLayout";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import GuestOnlyRoute from "@/components/auth/GuestOnlyRoute";
+import LoadingScreen from "@/components/common/LoadingScreen";
+import HomePage from "@/pages/public/HomePage";
+import { colors } from "@/components/theme";
 
-const rawClerkKey = (import.meta.env.VITE_CLERK_PUBLISHABLE_KEY || "").trim();
-const isClerkConfigured =
-  Boolean(rawClerkKey) &&
-  rawClerkKey !== "your_clerk_publishable_key" &&
-  /^pk_(test|live)_/.test(rawClerkKey);
+const AboutPage = lazy(() => import("@/pages/public/AboutPage"));
+const ContactPage = lazy(() => import("@/pages/public/ContactPage"));
+const RedirectPage = lazy(() => import("@/pages/public/RedirectPage"));
+const NotFoundPage = lazy(() => import("@/pages/public/NotFoundPage"));
 
-class AppErrorBoundary extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false, message: "" };
-  }
+const SignInPage = lazy(() => import("@/pages/auth/SignInPage"));
+const SignUpPage = lazy(() => import("@/pages/auth/SignUpPage"));
+const SSOCallbackPage = lazy(() => import("@/pages/auth/SSOCallbackPage"));
 
-  static getDerivedStateFromError(error) {
-    return {
-      hasError: true,
-      message: error?.message || "An unexpected rendering error occurred.",
-    };
-  }
+const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage"));
+const LinksPage = lazy(() => import("@/pages/dashboard/LinksPage"));
+const AnalyticsPage = lazy(() => import("@/pages/dashboard/AnalyticsPage"));
+const SettingsPage = lazy(() => import("@/pages/dashboard/SettingsPage"));
 
-  render() {
-    if (this.state.hasError) {
-      return (
-        <ServerErrorPage
-          title="Application error"
-          message={this.state.message}
-          onReset={() => this.setState({ hasError: false, message: "" })}
-        />
-      );
-    }
-    return this.props.children;
-  }
-}
-
-function AppShell() {
+export default function App() {
   return (
-    <AppErrorBoundary>
-      <RootRoutes />
+    <>
       <Toaster
-        position="bottom-right"
+        position="top-right"
         toastOptions={{
-          duration: 3500,
+          duration: 3800,
           style: {
-            background: "#171D19",
-            color: "#F5F5F5",
-            border: "1px solid #26332B",
-            borderRadius: "12px",
-            fontSize: "13px",
+            background: colors.background.elevated,
+            color: colors.text.primary,
+            border: `1px solid ${colors.border.default}`,
+            borderRadius: "10px",
+            fontSize: "0.875rem",
           },
           success: {
             iconTheme: {
-              primary: "#22C55E",
-              secondary: "#090B0A",
+              primary: colors.success.main,
+              secondary: colors.background.elevated,
             },
           },
           error: {
             iconTheme: {
-              primary: "#EF4444",
-              secondary: "#F5F5F5",
+              primary: colors.error.main,
+              secondary: colors.background.elevated,
             },
           },
         }}
       />
-    </AppErrorBoundary>
-  );
-}
 
-export default function App() {
-  if (isClerkConfigured) {
-    return (
-      <ClerkConfigContext.Provider value={{ isConfigured: true }}>
-        <ClerkProvider
-          publishableKey={rawClerkKey}
-          signInUrl="/auth/sign-in"
-          signUpUrl="/auth/sign-up"
-          signInFallbackRedirectUrl="/dashboard"
-          signUpFallbackRedirectUrl="/registering"
-        >
-          <AppProvider>
-            <BrowserRouter>
-              <AppShell />
-            </BrowserRouter>
-          </AppProvider>
-        </ClerkProvider>
-      </ClerkConfigContext.Provider>
-    );
-  }
+      <Suspense fallback={<LoadingScreen label="Loading page…" />}>
+        <Routes>
+          {/* Public Routes */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
 
-  return (
-    <ClerkConfigContext.Provider value={{ isConfigured: false }}>
-      <FallbackAppProvider>
-        <BrowserRouter>
-          <AppShell />
-        </BrowserRouter>
-      </FallbackAppProvider>
-    </ClerkConfigContext.Provider>
+          {/* Public Short-Link Redirect */}
+          <Route path="/r/:shortCode" element={<RedirectPage />} />
+
+          {/* Guest-Only Auth Routes */}
+          <Route element={<GuestOnlyRoute />}>
+            <Route element={<AuthLayout />}>
+              <Route path="/sign-in" element={<SignInPage />} />
+              <Route path="/sign-up" element={<SignUpPage />} />
+            </Route>
+          </Route>
+
+          {/* Clerk OAuth Callback */}
+          <Route path="/sso-callback" element={<SSOCallbackPage />} />
+
+          {/* Protected Dashboard Routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/links" element={<LinksPage />} />
+              <Route path="/analytics" element={<AnalyticsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+            </Route>
+          </Route>
+        </Routes>
+      </Suspense>
+    </>
   );
 }

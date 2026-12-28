@@ -1,44 +1,43 @@
-import LinkRoundedIcon from "@mui/icons-material/LinkRounded";
-import Button from "./Button.jsx";
-import { cn } from "../../lib/utils.jsx";
+import { Box, Button, Typography } from "@mui/material";
+import LinkOffRoundedIcon from "@mui/icons-material/LinkOffRounded";
 
 export default function EmptyState({
-  icon,
+  icon = <LinkOffRoundedIcon sx={{ fontSize: 28 }} />,
   title = "Nothing here yet",
-  description = "Create your first item to get started.",
+  description,
   actionLabel,
   onAction,
-  actionTo,
   secondaryAction,
   className = "",
 }) {
   return (
-    <div
-      className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-dashed border-[#26332B] bg-[#111613] px-6 py-14 text-center",
-        className
-      )}
+    <Box
+      className={`hl-surface-card flex flex-col items-center justify-center px-6 py-12 text-center ${className}`}
     >
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#26332B] bg-[#171D19] text-[#22C55E]">
-        {icon || <LinkRoundedIcon fontSize="small" />}
-      </span>
-      <h3 className="mt-4 text-base font-semibold text-[#F5F5F5]">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm leading-6 text-[#A1A1AA]">{description}</p>
-      {(actionLabel || secondaryAction) && (
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          {actionLabel && (
-            <Button
-              variant="primary"
-              size="md"
-              to={actionTo}
-              onClick={onAction}
-            >
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/20 bg-amber-400/10 text-amber-300">
+        {icon}
+      </div>
+      <Typography variant="h6" sx={{ color: "text.primary", fontWeight: 600 }}>
+        {title}
+      </Typography>
+      {description && (
+        <Typography
+          variant="body2"
+          sx={{ mt: 1, maxWidth: "42ch", color: "text.secondary" }}
+        >
+          {description}
+        </Typography>
+      )}
+      {(actionLabel && onAction) || secondaryAction ? (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+          {actionLabel && onAction && (
+            <Button variant="contained" color="primary" onClick={onAction}>
               {actionLabel}
             </Button>
           )}
           {secondaryAction}
         </div>
-      )}
-    </div>
+      ) : null}
+    </Box>
   );
 }
