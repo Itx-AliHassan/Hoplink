@@ -21,6 +21,7 @@ function throwValidationError(zodError) {
 async function createLink({ url, isDynamic, isPrivate, token }) {
   const payload = { url, isDynamic, isPrivate };
   const result = createLinkSchema.safeParse(payload);
+
   if (!result.success) {
     throwValidationError(result.error);
   }
@@ -37,9 +38,8 @@ async function redirectUser({ shortCode }) {
   if (!result.success) {
     throwValidationError(result.error);
   }
-
-  const res = await api.get(`/link/redirect/${encodeURIComponent(result.data.shortCode)}`);
-  return res;
+  const res = await api.get(`/link/redirect/${shortCode}`);
+  return res.data
 }
 
 async function getUserLinks({ token }) {

@@ -11,25 +11,6 @@ import { redirectUser } from "@/components/functions/linkFunctions";
 import { extractErrorMessage, isSafeHttpUrl } from "@/lib/formatters";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
-function extractRedirectUrl(response) {
-  const data = response?.data;
-  if (typeof data === "string") return data.trim();
-  if (!data || typeof data !== "object") return "";
-
-  const candidates = [
-    data.originalUrl,
-    data.redirectUrl,
-    data.url,
-    data.destination,
-    data.data?.originalUrl,
-    data.data?.redirectUrl,
-    data.data?.url,
-    data.data?.destination,
-  ];
-
-  return candidates.find((value) => typeof value === "string" && value.trim())?.trim() || "";
-}
-
 export default function RedirectPage() {
   const { shortCode } = useParams();
   const navigate = useNavigate();
@@ -54,16 +35,7 @@ export default function RedirectPage() {
 
     try {
       const response = await redirectUser({ shortCode });
-      const destination = extractRedirectUrl(response);
-
-      if (!isSafeHttpUrl(destination)) {
-        setState({
-          status: "error",
-          message: "The backend did not return a valid destination URL for this link.",
-          statusCode: response?.status || null,
-        });
-        return;
-      }
+      const destination = response.url;
 
       setState({ status: "redirecting", message: "", statusCode: null });
       window.location.replace(destination);

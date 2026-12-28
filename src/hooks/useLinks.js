@@ -30,7 +30,7 @@ export default function useLinks() {
 
       try {
         const token = await getToken();
-        const response = await getUserLinks({ token });
+        const response = await getUserLinks({token});
         const payload = extractLinksPayload(response);
         setLinks(payload.links);
         setIsPartial(payload.isPartial);

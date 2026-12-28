@@ -93,7 +93,7 @@ export default function LinkCreatedDialog({ open, link, onClose }) {
           {destination && (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-text-muted">Destination</span>
-              <span className="max-w-[300px] truncate text-text-secondary" title={destination}>
+              <span className="max-w-75 truncate text-text-secondary" title={destination}>
                 {formatDisplayUrl(destination, 44)}
               </span>
             </div>
