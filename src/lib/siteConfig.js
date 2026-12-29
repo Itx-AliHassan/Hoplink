@@ -15,9 +15,9 @@ export const SITE_CONFIG = {
     // availability: "Placeholder details — update in src/lib/siteConfig.js",
     availability: "Can message on Email to contact me",
     links: [
-      { label: "GitHub", href: "https://github.com/Itx-AliHasssan", isPlaceholder: true },
-      { label: "LinkedIn", href: "https://linkedin.com/in/itx-alihassanbs", isPlaceholder: true },
-      // { label: "Portfolio", href: "https://example.com", isPlaceholder: true },
+      { label: "GitHub", href: "https://github.com/Itx-AliHasssan", isPlaceholder: false },
+      { label: "LinkedIn", href: "https://linkedin.com/in/itx-alihassanbs", isPlaceholder: false },
+      // { label: "Portfolio", href: "https://example.com", isPlaceholder: false },
     ],
   },
 };
