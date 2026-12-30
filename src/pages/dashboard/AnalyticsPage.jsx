@@ -42,7 +42,7 @@ import {
   formatNumber,
   getShortLinkUrl,
 } from "@/lib/formatters";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 export default function AnalyticsPage() {
   const navigate = useNavigate();
@@ -74,10 +74,9 @@ export default function AnalyticsPage() {
 
   return (
     <>
-      <MetaDate
+      <MetaData
         title="Link Analytics | Track Your Short Links – HopLink"
         description="Monitor your HopLink link performance and explore analytics to understand how your short links are performing, all in one place."
-        image="https://ibb.co/mC1DfTf1"
         url="https://hoplink.netlify.app/analytics"
       />
 

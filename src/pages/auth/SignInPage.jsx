@@ -19,7 +19,7 @@ import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import { signInSchema, verifyCodeSchema } from "@/lib/schema";
 import { extractErrorMessage } from "@/lib/formatters";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 export default function SignInPage() {
   const { signIn, errors, fetchStatus } = useSignIn();
@@ -186,7 +186,7 @@ export default function SignInPage() {
 
   return (
     <>
-      <MetaDate 
+      <MetaData 
       title="Sign In to HopLink | Manage Your Short Links"
       description="Sign in to your HopLink account to create, manage, and control your short links from one simple dashboard."
       image="https://ibb.co/WNjZmZNw"

@@ -4,7 +4,7 @@ import { Box, Button, Typography } from "@mui/material";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
 import iconLogo from "@/assets/icon-logo.png";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 export default function NotFoundPage() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -12,10 +12,10 @@ export default function NotFoundPage() {
 
   return (
     <>
-      <MetaDate
+      <MetaData
         title="HopLink – Page Not Found"
         description="The page you're looking for doesn't exist or may have been moved. Return to HopLink and create, manage, and share your short links."
-        image="https://ibb.co/67STC2Rg"
+        image="https://i.ibb.co/PZpTxYqm/icon-logo.png"
         url={window.location.href}
         index={false}
       />

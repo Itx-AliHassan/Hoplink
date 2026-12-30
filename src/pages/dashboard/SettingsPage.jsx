@@ -24,7 +24,7 @@ import ConfirmDialog from "@/components/common/ConfirmDialog";
 import useUserProfile from "@/hooks/useUserProfile";
 import { updateProfileSchema } from "@/lib/schema";
 import { extractErrorMessage } from "@/lib/formatters";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 const SECTIONS = [
   { id: "profile", label: "Profile", icon: PersonOutlineRoundedIcon },
@@ -191,7 +191,7 @@ export default function SettingsPage() {
 
   return (
     <>
-      <MetaDate
+      <MetaData
         title="Account Settings | Manage Your HopLink Account"
         description="Manage your HopLink account settings, update your personal information, and customize your account preferences in one place."
         image="https://github.com/Itx-AliHassan/Hoplink/blob/main/src/assets/Full-logo.png?raw=true"

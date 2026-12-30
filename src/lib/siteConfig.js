@@ -7,6 +7,7 @@ export const SITE_CONFIG = {
   tagline: "Short links. More control.",
   description:
     "Create clean short links and update dynamic destinations anytime without breaking the URLs you have already shared.",
+  url: "https://hoplink.netlify.app",
   developer: {
     name: "Ali Hassan",
     role: "Full-Stack Developer",

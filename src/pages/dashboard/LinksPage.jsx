@@ -34,7 +34,7 @@ import LinksTable from "@/components/links/LinksTable";
 import useLinks from "@/hooks/useLinks";
 import { queryLinks } from "@/lib/linkSearch";
 import { copyToClipboard, extractErrorMessage, getShortLinkUrl } from "@/lib/formatters";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 const VIEW_STORAGE_KEY = "hoplink_links_view";
 
@@ -126,10 +126,9 @@ export default function LinksPage() {
 
   return (
     <>
-      <MetaDate
+      <MetaData
         title="My Links | Manage Your Short Links – HopLink"
         description="View and manage all your HopLink short links in one place. Edit destinations, update dynamic links, and keep control of your URLs."
-        image="https://ibb.co/YFfH7JK2"
         url="https://hoplink.netlify.app/links"
       />
 

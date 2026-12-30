@@ -7,7 +7,7 @@ import SecurityRoundedIcon from "@mui/icons-material/SecurityRounded";
 import FactCheckRoundedIcon from "@mui/icons-material/FactCheckRounded";
 import PageHeader from "@/components/common/PageHeader";
 import { SITE_CONFIG } from "@/lib/siteConfig";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 const PRINCIPLES = [
   {
@@ -36,11 +36,10 @@ export default function AboutPage() {
 
   return (
     <>
-      <MetaDate
+      <MetaData
         title="About Us | HopLink — Short links. More control."
         description="Learn more about HopLink, a link management platform built to make creating, managing, and updating short links simple and convenient."
-        image="https://ibb.co/bg0SV2BX"
-        url="https://hoplink.com/about"
+        url="https://hoplink.netlify.app/about"
       />
 
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">

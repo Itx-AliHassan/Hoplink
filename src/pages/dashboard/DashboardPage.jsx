@@ -50,7 +50,7 @@ import {
   getShortLinkUrl,
   isSafeHttpUrl,
 } from "@/lib/formatters";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 export default function DashboardPage() {
   const { user } = useUser();
@@ -111,10 +111,9 @@ export default function DashboardPage() {
 
   return (
     <>
-      <MetaDate 
+      <MetaData 
       title="HopLink Dashboard | Manage Your Short Links"
       description="Manage all your HopLink short links in one place. Create, edit, and control your destinations with a simple, centralized dashboard."
-      image="https://ibb.co/RpjpgwxP"
       url="https://hoplink.netlify.app/dashboard"
       />
 

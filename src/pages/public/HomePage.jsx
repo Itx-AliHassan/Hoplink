@@ -11,7 +11,7 @@ import VerifiedUserRoundedIcon from "@mui/icons-material/VerifiedUserRounded";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import iconLogo from "@/assets/icon-logo.png";
 import { SITE_CONFIG } from "@/lib/siteConfig";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 const CAPABILITIES = [
   {
@@ -49,10 +49,9 @@ export default function HomePage() {
 
   return (
     <>
-      <MetaDate
+      <MetaData
         title="HopLink — Short links. More control"
         description="Create short links with more control. Manage your URLs, update destinations anytime, and keep your links organized with HopLink."
-        image="https://github.com/Itx-AliHassan/Hoplink/blob/main/src/assets/Full-logo.png?raw=true"
         url="https://hoplink.netlify.app/"
       />
 

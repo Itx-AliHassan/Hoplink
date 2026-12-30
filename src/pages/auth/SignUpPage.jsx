@@ -20,7 +20,7 @@ import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import { registerUser } from "@/components/functions/userFunctions";
 import { signUpSchema, verifyCodeSchema } from "@/lib/schema";
 import { extractErrorMessage } from "@/lib/formatters";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 export default function SignUpPage() {
   const { signUp, errors, fetchStatus } = useSignUp();
@@ -220,7 +220,7 @@ export default function SignUpPage() {
 
   return (
     <>
-      <MetaDate
+      <MetaData
       title="Create Your HopLink Account | Get Started"
       description="Create your free HopLink account to shorten URLs, manage your links, and stay in control of every destination with ease."
       url="https://hoplink.netlify.app/sign-up"

@@ -1,16 +1,11 @@
-export const MetaDate = ({ title, description, image, url, index = true }) => {
+export const MetaData = ({ title, description, image = 'https://i.ibb.co/pvK1nBWt/Full-logo.png', url, index = true }) => {
     return (
         <>
             {/* Basic SEO */}
             <title>{title}</title>
             <meta name="description" content={description} />
             <meta name="robots" content="index, follow" />
-            {index
-                ?
-                <meta name="robots" content="index, follow" />
-                :
-                <meta name="robots" content="noindex, follow" />
-            }
+            <meta name="robots" content={index ? "index, follow" : "noindex, follow"} />
             <link rel="canonical" href={url} />
 
             {/* Open Graph */}

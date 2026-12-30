@@ -10,7 +10,7 @@ import Logo from "@/components/common/Logo";
 import { redirectUser } from "@/components/functions/linkFunctions";
 import { extractErrorMessage, isSafeHttpUrl } from "@/lib/formatters";
 import { SITE_CONFIG } from "@/lib/siteConfig";
-import { MetaDate } from "@/components/common/MetaDate";
+import { MetaData } from "@/components/common/MetaData";
 
 export default function RedirectPage() {
   const { shortCode } = useParams();
@@ -68,11 +68,11 @@ export default function RedirectPage() {
 
   return (
     <>
-      <MetaDate
+      <MetaData
         title="Redirecting... | HopLink"
         description="You're being redirected to your destination through HopLink."
         index={false}
-        image="https://github.com/Itx-AliHassan/Hoplink/blob/main/src/assets/Full-logo.png?raw=true"
+        image="https://i.ibb.co/PZpTxYqm/icon-logo.png"
       />
 
       <div className="hl-amber-glow flex min-h-screen flex-col items-center justify-center bg-bg-default px-4 py-12 text-center">
