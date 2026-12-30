@@ -24,6 +24,7 @@ import ConfirmDialog from "@/components/common/ConfirmDialog";
 import useUserProfile from "@/hooks/useUserProfile";
 import { updateProfileSchema } from "@/lib/schema";
 import { extractErrorMessage } from "@/lib/formatters";
+import { MetaDate } from "@/components/common/MetaDate";
 
 const SECTIONS = [
   { id: "profile", label: "Profile", icon: PersonOutlineRoundedIcon },
@@ -189,208 +190,216 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        title="Settings"
-        subtitle="Manage your profile information, connected sign-in accounts, and account deletion."
+    <>
+      <MetaDate
+        title="Account Settings | Manage Your HopLink Account"
+        description="Manage your HopLink account settings, update your personal information, and customize your account preferences in one place."
+        image="https://github.com/Itx-AliHassan/Hoplink/blob/main/src/assets/Full-logo.png?raw=true"
+        url="https://hoplink.netlify.app/settings"
       />
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-[230px_1fr]">
-        {/* Section Rail */}
-        <nav
-          aria-label="Settings sections"
-          className="hl-surface-card flex flex-row gap-1 overflow-x-auto p-2 md:flex-col md:self-start"
-        >
-          {SECTIONS.map((section) => {
-            const Icon = section.icon;
-            const isActive = activeSection === section.id;
-            const isDanger = section.id === "danger";
+      <div className="flex flex-col gap-6">
+        <PageHeader
+          title="Settings"
+          subtitle="Manage your profile information, connected sign-in accounts, and account deletion."
+        />
 
-            return (
-              <button
-                key={section.id}
-                type="button"
-                onClick={() => setActiveSection(section.id)}
-                className={`flex shrink-0 items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left text-sm font-medium whitespace-nowrap transition-colors ${
-                  isActive
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[230px_1fr]">
+          {/* Section Rail */}
+          <nav
+            aria-label="Settings sections"
+            className="hl-surface-card flex flex-row gap-1 overflow-x-auto p-2 md:flex-col md:self-start"
+          >
+            {SECTIONS.map((section) => {
+              const Icon = section.icon;
+              const isActive = activeSection === section.id;
+              const isDanger = section.id === "danger";
+
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  onClick={() => setActiveSection(section.id)}
+                  className={`flex shrink-0 items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left text-sm font-medium whitespace-nowrap transition-colors ${isActive
                     ? isDanger
                       ? "border-error-main/30 bg-error-main/12 text-error-light"
                       : "border-amber-400/25 bg-amber-400/12 text-amber-300"
-                    : "border-transparent text-text-secondary hover:bg-white/[0.04] hover:text-text-primary"
-                }`}
-              >
-                <Icon sx={{ fontSize: 19 }} />
-                <span>{section.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Active Panel */}
-        <div className="min-w-0">
-          {activeSection === "profile" && (
-            <>
-              {loading ? (
-                <Box className="hl-surface-card p-6">
-                  <div className="mb-6 flex items-center gap-4">
-                    <Skeleton variant="circular" width={60} height={60} />
-                    <div className="flex-1">
-                      <Skeleton variant="text" width={160} height={28} />
-                      <Skeleton variant="text" width={220} height={20} />
-                    </div>
-                  </div>
-                  <Skeleton variant="rounded" height={44} sx={{ mb: 2 }} />
-                  <Skeleton variant="rounded" height={44} />
-                </Box>
-              ) : error ? (
-                <ErrorState title="Could not load profile" message={error} onRetry={refresh} />
-              ) : (
-                <ProfileForm
-                  key={`${initialFirstName}|${initialLastName}|${initialEmail}`}
-                  initialFirstName={initialFirstName}
-                  initialLastName={initialLastName}
-                  initialEmail={initialEmail}
-                  avatarUrl={avatarUrl}
-                  onSave={saveProfile}
-                />
-              )}
-            </>
-          )}
-
-          {activeSection === "accounts" && (
-            <Box className="hl-surface-card flex flex-col gap-4 p-5 sm:p-6">
-              <div>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
-                  Connected Accounts
-                </Typography>
-                <Typography variant="body2" sx={{ mt: 0.5, color: "text.secondary" }}>
-                  Identities currently linked to your Clerk account.
-                </Typography>
-              </div>
-
-              <Divider />
-
-              {primaryEmail && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-default bg-bg-sidebar p-4">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-400/20 bg-amber-400/10 text-amber-300">
-                      <EmailRoundedIcon fontSize="small" />
-                    </span>
-                    <div className="min-w-0">
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>
-                        Primary Email
-                      </Typography>
-                      <Typography variant="caption" sx={{ color: "text.secondary" }} noWrap>
-                        {primaryEmail.emailAddress}
-                      </Typography>
-                    </div>
-                  </div>
-                  <Chip
-                    size="small"
-                    color={primaryEmail.verification?.status === "verified" ? "success" : "warning"}
-                    icon={<CheckCircleRoundedIcon sx={{ fontSize: 15 }} />}
-                    label={
-                      primaryEmail.verification?.status === "verified" ? "Verified" : "Unverified"
-                    }
-                  />
-                </div>
-              )}
-
-              {externalAccounts.length > 0 ? (
-                <div className="flex flex-col gap-3">
-                  {externalAccounts.map((account) => {
-                    const providerLabel = account.provider
-                      ? account.provider.replace(/^oauth_/i, "").replace(/^\w/, (c) => c.toUpperCase())
-                      : "External Provider";
-                    const isVerified = account.verification?.status === "verified";
-
-                    return (
-                      <div
-                        key={account.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-default bg-bg-sidebar p-4"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <Avatar
-                            src={account.imageUrl}
-                            alt={providerLabel}
-                            sx={{ width: 40, height: 40, bgcolor: "background.elevated" }}
-                          >
-                            {providerLabel.charAt(0)}
-                          </Avatar>
-                          <div className="min-w-0">
-                            <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>
-                              {providerLabel}
-                            </Typography>
-                            <Typography variant="caption" sx={{ color: "text.secondary" }} noWrap>
-                              {account.emailAddress || account.username || "Connected identity"}
-                            </Typography>
-                          </div>
-                        </div>
-                        <Chip
-                          size="small"
-                          color={isVerified ? "success" : "secondary"}
-                          label={isVerified ? "Connected" : "Pending"}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <Typography variant="body2" sx={{ color: "text.muted" }}>
-                  No third-party OAuth accounts (such as Google) are currently linked to this
-                  account.
-                </Typography>
-              )}
-
-              <Typography variant="caption" sx={{ color: "text.muted" }}>
-                Authentication and linked providers are securely managed by Clerk.
-              </Typography>
-            </Box>
-          )}
-
-          {activeSection === "danger" && (
-            <Box className="hl-surface-card flex flex-col gap-4 border-error-main/30 p-5 sm:p-6">
-              <div>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: "error.light" }}>
-                  Delete Account
-                </Typography>
-                <Typography variant="body2" sx={{ mt: 0.75, color: "text.secondary", lineHeight: 1.65 }}>
-                  Deleting your HopLink account permanently removes your profile data from the
-                  backend database and signs you out. This action cannot be undone.
-                </Typography>
-              </div>
-
-              <Alert severity="warning">
-                Before deleting, you will be asked to type <strong>DELETE</strong> to confirm. Your
-                session will only be signed out after the backend confirms deletion succeeded.
-              </Alert>
-
-              <div>
-                <Button
-                  variant="contained"
-                  color="error"
-                  startIcon={<DeleteForeverRoundedIcon />}
-                  onClick={() => setDeleteDialogOpen(true)}
+                    : "border-transparent text-text-secondary hover:bg-white/4 hover:text-text-primary"
+                    }`}
                 >
-                  Delete my account
-                </Button>
-              </div>
-            </Box>
-          )}
-        </div>
-      </div>
+                  <Icon sx={{ fontSize: 19 }} />
+                  <span>{section.label}</span>
+                </button>
+              );
+            })}
+          </nav>
 
-      <ConfirmDialog
-        open={deleteDialogOpen}
-        title="Permanently delete account?"
-        description="This action cannot be undone. All your HopLink account data associated with this user will be removed by the backend."
-        confirmLabel="Delete account"
-        confirmColor="error"
-        requireText="DELETE"
-        loading={deleting}
-        onConfirm={handleConfirmDelete}
-        onClose={() => setDeleteDialogOpen(false)}
-      />
-    </div>
+          {/* Active Panel */}
+          <div className="min-w-0">
+            {activeSection === "profile" && (
+              <>
+                {loading ? (
+                  <Box className="hl-surface-card p-6">
+                    <div className="mb-6 flex items-center gap-4">
+                      <Skeleton variant="circular" width={60} height={60} />
+                      <div className="flex-1">
+                        <Skeleton variant="text" width={160} height={28} />
+                        <Skeleton variant="text" width={220} height={20} />
+                      </div>
+                    </div>
+                    <Skeleton variant="rounded" height={44} sx={{ mb: 2 }} />
+                    <Skeleton variant="rounded" height={44} />
+                  </Box>
+                ) : error ? (
+                  <ErrorState title="Could not load profile" message={error} onRetry={refresh} />
+                ) : (
+                  <ProfileForm
+                    key={`${initialFirstName}|${initialLastName}|${initialEmail}`}
+                    initialFirstName={initialFirstName}
+                    initialLastName={initialLastName}
+                    initialEmail={initialEmail}
+                    avatarUrl={avatarUrl}
+                    onSave={saveProfile}
+                  />
+                )}
+              </>
+            )}
+
+            {activeSection === "accounts" && (
+              <Box className="hl-surface-card flex flex-col gap-4 p-5 sm:p-6">
+                <div>
+                  <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
+                    Connected Accounts
+                  </Typography>
+                  <Typography variant="body2" sx={{ mt: 0.5, color: "text.secondary" }}>
+                    Identities currently linked to your Clerk account.
+                  </Typography>
+                </div>
+
+                <Divider />
+
+                {primaryEmail && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-default bg-bg-sidebar p-4">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-400/20 bg-amber-400/10 text-amber-300">
+                        <EmailRoundedIcon fontSize="small" />
+                      </span>
+                      <div className="min-w-0">
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>
+                          Primary Email
+                        </Typography>
+                        <Typography variant="caption" sx={{ color: "text.secondary" }} noWrap>
+                          {primaryEmail.emailAddress}
+                        </Typography>
+                      </div>
+                    </div>
+                    <Chip
+                      size="small"
+                      color={primaryEmail.verification?.status === "verified" ? "success" : "warning"}
+                      icon={<CheckCircleRoundedIcon sx={{ fontSize: 15 }} />}
+                      label={
+                        primaryEmail.verification?.status === "verified" ? "Verified" : "Unverified"
+                      }
+                    />
+                  </div>
+                )}
+
+                {externalAccounts.length > 0 ? (
+                  <div className="flex flex-col gap-3">
+                    {externalAccounts.map((account) => {
+                      const providerLabel = account.provider
+                        ? account.provider.replace(/^oauth_/i, "").replace(/^\w/, (c) => c.toUpperCase())
+                        : "External Provider";
+                      const isVerified = account.verification?.status === "verified";
+
+                      return (
+                        <div
+                          key={account.id}
+                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-default bg-bg-sidebar p-4"
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            <Avatar
+                              src={account.imageUrl}
+                              alt={providerLabel}
+                              sx={{ width: 40, height: 40, bgcolor: "background.elevated" }}
+                            >
+                              {providerLabel.charAt(0)}
+                            </Avatar>
+                            <div className="min-w-0">
+                              <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>
+                                {providerLabel}
+                              </Typography>
+                              <Typography variant="caption" sx={{ color: "text.secondary" }} noWrap>
+                                {account.emailAddress || account.username || "Connected identity"}
+                              </Typography>
+                            </div>
+                          </div>
+                          <Chip
+                            size="small"
+                            color={isVerified ? "success" : "secondary"}
+                            label={isVerified ? "Connected" : "Pending"}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <Typography variant="body2" sx={{ color: "text.muted" }}>
+                    No third-party OAuth accounts (such as Google) are currently linked to this
+                    account.
+                  </Typography>
+                )}
+
+                <Typography variant="caption" sx={{ color: "text.muted" }}>
+                  Authentication and linked providers are securely managed by Clerk.
+                </Typography>
+              </Box>
+            )}
+
+            {activeSection === "danger" && (
+              <Box className="hl-surface-card flex flex-col gap-4 border-error-main/30 p-5 sm:p-6">
+                <div>
+                  <Typography variant="h6" sx={{ fontWeight: 700, color: "error.light" }}>
+                    Delete Account
+                  </Typography>
+                  <Typography variant="body2" sx={{ mt: 0.75, color: "text.secondary", lineHeight: 1.65 }}>
+                    Deleting your HopLink account permanently removes your profile data from the
+                    backend database and signs you out. This action cannot be undone.
+                  </Typography>
+                </div>
+
+                <Alert severity="warning">
+                  Before deleting, you will be asked to type <strong>DELETE</strong> to confirm. Your
+                  session will only be signed out after the backend confirms deletion succeeded.
+                </Alert>
+
+                <div>
+                  <Button
+                    variant="contained"
+                    color="error"
+                    startIcon={<DeleteForeverRoundedIcon />}
+                    onClick={() => setDeleteDialogOpen(true)}
+                  >
+                    Delete my account
+                  </Button>
+                </div>
+              </Box>
+            )}
+          </div>
+        </div>
+
+        <ConfirmDialog
+          open={deleteDialogOpen}
+          title="Permanently delete account?"
+          description="This action cannot be undone. All your HopLink account data associated with this user will be removed by the backend."
+          confirmLabel="Delete account"
+          confirmColor="error"
+          requireText="DELETE"
+          loading={deleting}
+          onConfirm={handleConfirmDelete}
+          onClose={() => setDeleteDialogOpen(false)}
+        />
+      </div>
+    </>
   );
 }

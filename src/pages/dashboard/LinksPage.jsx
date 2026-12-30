@@ -34,6 +34,7 @@ import LinksTable from "@/components/links/LinksTable";
 import useLinks from "@/hooks/useLinks";
 import { queryLinks } from "@/lib/linkSearch";
 import { copyToClipboard, extractErrorMessage, getShortLinkUrl } from "@/lib/formatters";
+import { MetaDate } from "@/components/common/MetaDate";
 
 const VIEW_STORAGE_KEY = "hoplink_links_view";
 
@@ -124,255 +125,263 @@ export default function LinksPage() {
   const hasActiveFilters = query.trim() !== "" || typeFilter !== "all";
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        title="My Links"
-        subtitle="Search, filter, inspect, and manage your static and dynamic short links."
-        action={
-          <>
-            <Button
-              variant="outlined"
-              startIcon={
-                refreshing ? (
-                  <CircularProgress size={16} color="inherit" />
-                ) : (
-                  <RefreshRoundedIcon fontSize="small" />
-                )
-              }
-              disabled={loading || refreshing}
-              onClick={refresh}
-            >
-              {refreshing ? "Refreshing…" : "Refresh"}
-            </Button>
-            <Button
-              variant="contained"
-              color="primary"
-              startIcon={<AddRoundedIcon />}
-              onClick={() => setCreateOpen(true)}
-            >
-              New Link
-            </Button>
-          </>
-        }
+    <>
+      <MetaDate
+        title="My Links | Manage Your Short Links – HopLink"
+        description="View and manage all your HopLink short links in one place. Edit destinations, update dynamic links, and keep control of your URLs."
+        image="https://ibb.co/YFfH7JK2"
+        url="https://hoplink.netlify.app/links"
       />
 
-      {!loading && !error && isPartial && (
-        <Alert severity="info">
-          Search, filters, and sorting apply only to the links returned by the server in this
-          response.
-        </Alert>
-      )}
-
-      {/* Toolbar */}
-      <Box className="hl-surface-card flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
-        <TextField
-          size="small"
-          placeholder="Search short code, URL, or destination…"
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setPage(1);
-          }}
-          sx={{ flex: 1, maxWidth: { lg: 380 } }}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchRoundedIcon fontSize="small" sx={{ color: "text.muted" }} />
-                </InputAdornment>
-              ),
-            },
-            htmlInput: { "aria-label": "Search links" },
-          }}
+      <div className="flex flex-col gap-6">
+        <PageHeader
+          title="My Links"
+          subtitle="Search, filter, inspect, and manage your static and dynamic short links."
+          action={
+            <>
+              <Button
+                variant="outlined"
+                startIcon={
+                  refreshing ? (
+                    <CircularProgress size={16} color="inherit" />
+                  ) : (
+                    <RefreshRoundedIcon fontSize="small" />
+                  )
+                }
+                disabled={loading || refreshing}
+                onClick={refresh}
+              >
+                {refreshing ? "Refreshing…" : "Refresh"}
+              </Button>
+              <Button
+                variant="contained"
+                color="primary"
+                startIcon={<AddRoundedIcon />}
+                onClick={() => setCreateOpen(true)}
+              >
+                New Link
+              </Button>
+            </>
+          }
         />
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <ToggleButtonGroup
+        {!loading && !error && isPartial && (
+          <Alert severity="info">
+            Search, filters, and sorting apply only to the links returned by the server in this
+            response.
+          </Alert>
+        )}
+
+        {/* Toolbar */}
+        <Box className="hl-surface-card flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
+          <TextField
             size="small"
-            exclusive
-            value={typeFilter}
-            onChange={(_event, next) => {
-              if (!next) return;
-              setTypeFilter(next);
+            placeholder="Search short code, URL, or destination…"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
               setPage(1);
             }}
-            aria-label="Filter by link type"
-          >
-            <ToggleButton value="all">All</ToggleButton>
-            <ToggleButton value="dynamic">Dynamic</ToggleButton>
-            <ToggleButton value="static">Static</ToggleButton>
-          </ToggleButtonGroup>
+            sx={{ flex: 1, maxWidth: { lg: 380 } }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchRoundedIcon fontSize="small" sx={{ color: "text.muted" }} />
+                  </InputAdornment>
+                ),
+              },
+              htmlInput: { "aria-label": "Search links" },
+            }}
+          />
 
-          <FormControl size="small" sx={{ minWidth: 145 }}>
-            <Select
-              value={sortBy}
-              onChange={(event) => {
-                setSortBy(event.target.value);
+          <div className="flex flex-wrap items-center gap-2.5">
+            <ToggleButtonGroup
+              size="small"
+              exclusive
+              value={typeFilter}
+              onChange={(_event, next) => {
+                if (!next) return;
+                setTypeFilter(next);
                 setPage(1);
               }}
-              inputProps={{ "aria-label": "Sort links" }}
+              aria-label="Filter by link type"
             >
-              <MenuItem value="newest">Newest first</MenuItem>
-              <MenuItem value="oldest">Oldest first</MenuItem>
-              <MenuItem value="clicks_desc">Most clicks</MenuItem>
-              <MenuItem value="clicks_asc">Fewest clicks</MenuItem>
-            </Select>
-          </FormControl>
+              <ToggleButton value="all">All</ToggleButton>
+              <ToggleButton value="dynamic">Dynamic</ToggleButton>
+              <ToggleButton value="static">Static</ToggleButton>
+            </ToggleButtonGroup>
 
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={viewMode}
-            onChange={handleViewChange}
-            aria-label="Switch view mode"
-          >
-            <ToggleButton value="card" aria-label="Card view">
-              <GridViewRoundedIcon fontSize="small" />
-            </ToggleButton>
-            <ToggleButton value="table" aria-label="Table view">
-              <TableRowsRoundedIcon fontSize="small" />
-            </ToggleButton>
-          </ToggleButtonGroup>
-        </div>
-      </Box>
+            <FormControl size="small" sx={{ minWidth: 145 }}>
+              <Select
+                value={sortBy}
+                onChange={(event) => {
+                  setSortBy(event.target.value);
+                  setPage(1);
+                }}
+                inputProps={{ "aria-label": "Sort links" }}
+              >
+                <MenuItem value="newest">Newest first</MenuItem>
+                <MenuItem value="oldest">Oldest first</MenuItem>
+                <MenuItem value="clicks_desc">Most clicks</MenuItem>
+                <MenuItem value="clicks_asc">Fewest clicks</MenuItem>
+              </Select>
+            </FormControl>
 
-      {/* Content */}
-      {loading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[0, 1, 2, 3, 4, 5].map((idx) => (
-            <Skeleton key={idx} variant="rounded" height={165} />
-          ))}
-        </div>
-      ) : error ? (
-        <ErrorState message={error} onRetry={refresh} />
-      ) : links.length === 0 ? (
-        <EmptyState
-          title="No links created yet"
-          description="Create your first short link to start managing destinations and tracking cumulative clicks."
-          actionLabel="Create your first link"
-          onAction={() => setCreateOpen(true)}
-        />
-      ) : result.items.length === 0 ? (
-        <EmptyState
-          title="No matching links"
-          description="Try clearing your search term or switching the Dynamic/Static filter."
-          actionLabel="Clear filters"
-          onAction={() => {
-            setQuery("");
-            setTypeFilter("all");
-            setPage(1);
-          }}
-        />
-      ) : (
-        <>
-          {viewMode === "card" ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {result.items.map((link, index) => (
-                <LinkCard
-                  key={link.shortCode || link.shortLink || index}
-                  link={link}
-                  onCopy={handleCopy}
-                  onViewDetails={(item) => setDetailLink(item)}
-                  onEdit={(item) => {
-                    if (item.isDynamic === true) setEditingLink(item);
-                  }}
-                  onDelete={(item) => setDeletingLink(item)}
-                />
-              ))}
-            </div>
-          ) : (
-            <LinksTable
-              links={result.items}
-              onCopy={handleCopy}
-              onViewDetails={(item) => setDetailLink(item)}
-              onEdit={(item) => {
-                if (item.isDynamic === true) setEditingLink(item);
-              }}
-              onDelete={(item) => setDeletingLink(item)}
-            />
-          )}
+            <ToggleButtonGroup
+              size="small"
+              exclusive
+              value={viewMode}
+              onChange={handleViewChange}
+              aria-label="Switch view mode"
+            >
+              <ToggleButton value="card" aria-label="Card view">
+                <GridViewRoundedIcon fontSize="small" />
+              </ToggleButton>
+              <ToggleButton value="table" aria-label="Table view">
+                <TableRowsRoundedIcon fontSize="small" />
+              </ToggleButton>
+            </ToggleButtonGroup>
+          </div>
+        </Box>
 
-          {/* Pagination */}
-          <div className="flex flex-col items-center justify-between gap-3 pt-2 sm:flex-row">
-            <div className="flex items-center gap-3">
-              <Typography variant="caption" sx={{ color: "text.muted" }}>
-                Showing {result.items.length} of {result.totalItems}
-                {hasActiveFilters ? " matching" : ""} link{result.totalItems === 1 ? "" : "s"}
-              </Typography>
-              <FormControl size="small">
-                <Select
-                  value={pageSize}
-                  onChange={(event) => {
-                    setPageSize(Number(event.target.value));
-                    setPage(1);
-                  }}
-                  inputProps={{ "aria-label": "Links per page" }}
-                  sx={{ fontSize: "0.75rem", height: 32 }}
-                >
-                  <MenuItem value={6}>6 / page</MenuItem>
-                  <MenuItem value={12}>12 / page</MenuItem>
-                  <MenuItem value={24}>24 / page</MenuItem>
-                </Select>
-              </FormControl>
-            </div>
-
-            {result.totalPages > 1 && (
-              <Pagination
-                count={result.totalPages}
-                page={result.page}
-                onChange={(_event, nextPage) => setPage(nextPage)}
-                color="primary"
-                shape="rounded"
-                size="small"
+        {/* Content */}
+        {loading ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2, 3, 4, 5].map((idx) => (
+              <Skeleton key={idx} variant="rounded" height={165} />
+            ))}
+          </div>
+        ) : error ? (
+          <ErrorState message={error} onRetry={refresh} />
+        ) : links.length === 0 ? (
+          <EmptyState
+            title="No links created yet"
+            description="Create your first short link to start managing destinations and tracking cumulative clicks."
+            actionLabel="Create your first link"
+            onAction={() => setCreateOpen(true)}
+          />
+        ) : result.items.length === 0 ? (
+          <EmptyState
+            title="No matching links"
+            description="Try clearing your search term or switching the Dynamic/Static filter."
+            actionLabel="Clear filters"
+            onAction={() => {
+              setQuery("");
+              setTypeFilter("all");
+              setPage(1);
+            }}
+          />
+        ) : (
+          <>
+            {viewMode === "card" ? (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {result.items.map((link, index) => (
+                  <LinkCard
+                    key={link.shortCode || link.shortLink || index}
+                    link={link}
+                    onCopy={handleCopy}
+                    onViewDetails={(item) => setDetailLink(item)}
+                    onEdit={(item) => {
+                      if (item.isDynamic === true) setEditingLink(item);
+                    }}
+                    onDelete={(item) => setDeletingLink(item)}
+                  />
+                ))}
+              </div>
+            ) : (
+              <LinksTable
+                links={result.items}
+                onCopy={handleCopy}
+                onViewDetails={(item) => setDetailLink(item)}
+                onEdit={(item) => {
+                  if (item.isDynamic === true) setEditingLink(item);
+                }}
+                onDelete={(item) => setDeletingLink(item)}
               />
             )}
-          </div>
-        </>
-      )}
 
-      {/* Dialogs */}
-      <CreateLinkDialog
-        open={createOpen}
-        onClose={() => setCreateOpen(false)}
-        onCreate={handleCreate}
-      />
+            {/* Pagination */}
+            <div className="flex flex-col items-center justify-between gap-3 pt-2 sm:flex-row">
+              <div className="flex items-center gap-3">
+                <Typography variant="caption" sx={{ color: "text.muted" }}>
+                  Showing {result.items.length} of {result.totalItems}
+                  {hasActiveFilters ? " matching" : ""} link{result.totalItems === 1 ? "" : "s"}
+                </Typography>
+                <FormControl size="small">
+                  <Select
+                    value={pageSize}
+                    onChange={(event) => {
+                      setPageSize(Number(event.target.value));
+                      setPage(1);
+                    }}
+                    inputProps={{ "aria-label": "Links per page" }}
+                    sx={{ fontSize: "0.75rem", height: 32 }}
+                  >
+                    <MenuItem value={6}>6 / page</MenuItem>
+                    <MenuItem value={12}>12 / page</MenuItem>
+                    <MenuItem value={24}>24 / page</MenuItem>
+                  </Select>
+                </FormControl>
+              </div>
 
-      <LinkCreatedDialog
-        open={Boolean(createdLink)}
-        link={createdLink}
-        onClose={() => setCreatedLink(null)}
-      />
+              {result.totalPages > 1 && (
+                <Pagination
+                  count={result.totalPages}
+                  page={result.page}
+                  onChange={(_event, nextPage) => setPage(nextPage)}
+                  color="primary"
+                  shape="rounded"
+                  size="small"
+                />
+              )}
+            </div>
+          </>
+        )}
 
-      <EditLinkDialog
-        key={editingLink?.shortCode || "edit"}
-        open={Boolean(editingLink)}
-        link={editingLink}
-        onClose={() => setEditingLink(null)}
-        onSave={handleEditSave}
-      />
+        {/* Dialogs */}
+        <CreateLinkDialog
+          open={createOpen}
+          onClose={() => setCreateOpen(false)}
+          onCreate={handleCreate}
+        />
 
-      <LinkDetailDialog
-        key={detailLink?.shortCode || "detail"}
-        open={Boolean(detailLink)}
-        link={detailLink}
-        onClose={() => setDetailLink(null)}
-        onEdit={(item) => {
-          if (item.isDynamic === true) setEditingLink(item);
-        }}
-      />
+        <LinkCreatedDialog
+          open={Boolean(createdLink)}
+          link={createdLink}
+          onClose={() => setCreatedLink(null)}
+        />
 
-      <ConfirmDialog
-        open={Boolean(deletingLink)}
-        title="Delete short link?"
-        description={`This will permanently delete ${
-          deletingLink?.shortLink || `/r/${deletingLink?.shortCode || ""}`
-        }. Anyone clicking it afterward will get an error page.`}
-        confirmLabel="Delete link"
-        confirmColor="error"
-        loading={deleting}
-        onConfirm={handleConfirmDelete}
-        onClose={() => setDeletingLink(null)}
-      />
-    </div>
+        <EditLinkDialog
+          key={editingLink?.shortCode || "edit"}
+          open={Boolean(editingLink)}
+          link={editingLink}
+          onClose={() => setEditingLink(null)}
+          onSave={handleEditSave}
+        />
+
+        <LinkDetailDialog
+          key={detailLink?.shortCode || "detail"}
+          open={Boolean(detailLink)}
+          link={detailLink}
+          onClose={() => setDetailLink(null)}
+          onEdit={(item) => {
+            if (item.isDynamic === true) setEditingLink(item);
+          }}
+        />
+
+        <ConfirmDialog
+          open={Boolean(deletingLink)}
+          title="Delete short link?"
+          description={`This will permanently delete ${deletingLink?.shortLink || `/r/${deletingLink?.shortCode || ""}`
+            }. Anyone clicking it afterward will get an error page.`}
+          confirmLabel="Delete link"
+          confirmColor="error"
+          loading={deleting}
+          onConfirm={handleConfirmDelete}
+          onClose={() => setDeletingLink(null)}
+        />
+      </div>
+    </>
   );
 }
